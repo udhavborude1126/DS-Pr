@@ -1,0 +1,71 @@
+1 Write a Python program to manage the borrowing records of books in a library. Implement
+the following functionalities
+• Compute the average number of books borrowed by all library members.
+• Find the book with the highest and lowest number of borrowings in the library.
+• Count the number of members who have not borrowed any books (denoted by a
+borrow count of 0).
+• Display the most frequently borrowed book (i.e., the mode of borrow counts).
+After performing, determine the time and Space complexity of each operation
+
+
+INPUT 
+
+from collections import Counter
+
+borrow_records = {
+    'Member1': ['BookA', 'BookB', 'BookC'],
+    'Member2': [],
+    'Member3': ['BookA'],
+    'Member4': ['BookA', 'BookC'],
+    'Member5': [],
+    'Member6': ['BookB', 'BookC', 'BookC', 'BookC']
+}
+
+def compute_average_borrowings(records):
+    total_books = sum(len(books) for books in records.values())
+    total_members = len(records)
+    average = total_books / total_members if total_members > 0 else 0
+    return average
+
+def book_borrow_counts(records):
+    counter = Counter()
+    for books in records.values():
+        counter.update(books)
+    return counter
+
+def highest_lowest_borrowed(counter):
+    if not counter:
+        return None, None
+    most = counter.most_common(1)[0]
+    least = min(counter.items(), key=lambda x: x[1])
+    return most, least
+
+def count_non_borrowers(records):
+    return sum(1 for books in records.values() if len(books) == 0)
+
+def most_frequent_book(counter):
+    if not counter:
+        return None
+    mode_count = max(counter.values())
+    modes = [book for book, count in counter.items() if count == mode_count]
+    return modes
+
+average = compute_average_borrowings(borrow_records)
+counter = book_borrow_counts(borrow_records)
+highest, lowest = highest_lowest_borrowed(counter)
+non_borrowers = count_non_borrowers(borrow_records)
+most_frequent = most_frequent_book(counter)
+
+print(f"Average number of books borrowed: {average:.2f}")
+print(f"Book with highest borrowings: {highest}")
+print(f"Book with lowest borrowings: {lowest}")
+print(f"Number of members who have not borrowed any books: {non_borrowers}")
+print(f"Most frequently borrowed book(s): {most_frequent}")
+
+OUTPUT
+
+Average number of books borrowed: 1.67
+Book with highest borrowings: ('BookC', 5)
+Book with lowest borrowings: ('BookB', 2)
+Number of members who have not borrowed any books: 2
+Most frequently borrowed book(s): ['BookC']

@@ -1,0 +1,56 @@
+3 In a company, employee salaries are stored in a list as floating-point numbers. Write a
+Python program that sorts the employee salaries in ascending order using the following two
+algorithms:
+• Selection Sort: Sort the salaries using the selection sort algorithm.
+• Bubble Sort: Sort the salaries using the bubble sort algorithm.
+After sorting the salaries, the program should display top five highest salaries in the company
+
+INPUT
+
+def selection_sort(salaries): 
+    """Sorts a list in-place using Selection Sort.""" 
+    for i in range(len(salaries)): 
+        min_index = i 
+        for j in range(i + 1, len(salaries)): 
+            if salaries[j] < salaries[min_index]: 
+                min_index = j 
+        
+        salaries[i], salaries[min_index] = salaries[min_index], salaries[i] 
+    return salaries 
+ 
+ 
+def bubble_sort(salaries): 
+    """Sorts a list in-place using Bubble Sort.""" 
+    n = len(salaries) 
+    for i in range(n): 
+         
+        for j in range(0, n - i - 1): 
+            if salaries[j] > salaries[j + 1]: 
+                salaries[j], salaries[j + 1] = salaries[j + 1], salaries[j] 
+    return salaries 
+ 
+ 
+def top_five_highest(salaries): 
+    """Returns the last 5 elements from a list (assumes list is sorted ascending).""" 
+    return salaries[-5:] 
+ 
+ 
+ 
+salaries = [ 
+    56000.75, 42000.50, 78000.00, 89000.25, 
+    62000.80, 51000.30, 99000.00 
+] 
+ 
+sorted_salaries = selection_sort(salaries.copy()) 
+print("Top 5 highest salaries (Selection Sort):", 
+      top_five_highest(sorted_salaries)) 
+ 
+
+sorted_salaries = bubble_sort(salaries.copy()) 
+print("Top 5 highest salaries (Bubble Sort):", 
+      top_five_highest(sorted_salaries))
+
+OUTPUT
+
+Top 5 highest salaries (Selection Sort): [56000.75, 62000.8, 78000.0, 89000.25, 99000.0]
+Top 5 highest salaries (Bubble Sort): [56000.75, 62000.8, 78000.0, 89000.25, 99000.0]

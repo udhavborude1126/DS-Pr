@@ -1,0 +1,96 @@
+Implement various operations on a Binary Search Tree, such as insertion, deletion, display,
+and search.
+
+INPUT
+
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+def insert(root, value):
+    if root is None:
+        return Node(value)
+    if value < root.data:
+        root.left = insert(root.left, value)
+    elif value > root.data:
+        root.right = insert(root.right, value)
+    return root
+
+def find_min(root):
+    while root.left:
+        root = root.left
+    return root
+
+def delete(root, value):
+    if root is None:
+        return root
+    if value < root.data:
+        root.left = delete(root.left, value)
+    elif value > root.data:
+        root.right = delete(root.right, value)
+    else:
+        if root.left is None:
+            return root.right
+        elif root.right is None:
+            return root.left
+        temp = find_min(root.right)
+        root.data = temp.data
+        root.right = delete(root.right, temp.data)
+    return root
+
+def search(root, value):
+    if root is None:
+        return False
+    if value == root.data:
+        return True
+    elif value < root.data:
+        return search(root.left, value)
+    else:
+        return search(root.right, value)
+
+def inorder(root):
+    if root:
+        inorder(root.left)
+        print(root.data, end=" ")
+        inorder(root.right)
+
+root = None
+while True:
+    print("\n--- Binary Search Tree Operations ---")
+    print("1. Insert\n2. Delete\n3. Search\n4. Display (In-order)\n5. Exit")
+    choice = int(input("Enter your choice: "))
+    if choice == 1:
+        value = int(input("Enter value to insert: "))
+        root = insert(root, value)
+    elif choice == 2:
+        value = int(input("Enter value to delete: "))
+        root = delete(root, value)
+    elif choice == 3:
+        value = int(input("Enter value to search: "))
+        print("Value found in BST." if search(root, value) else "Value not found.")
+    elif choice == 4:
+        print("Invalid choice. Try again.")
+
+
+OUTPUT
+
+       
+--- Binary Search Tree Operations ---
+1. Insert
+2. Delete
+3. Search
+4. Display (In-order)
+5. Exit
+Enter your choice: 1
+Enter value to insert: 50
+
+--- Binary Search Tree Operations ---
+1. Insert
+2. Delete
+3. Search
+4. Display (In-order)
+5. Exit
+Enter your choice: 

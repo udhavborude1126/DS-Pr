@@ -1,0 +1,86 @@
+Implement a real-time event processing system using a Queue data structure. The system
+should support the following features:
+• Add an Event: When a new event occurs, it should be added to the event queue.
+• Process the Next Event: The system should process and remove the event that has
+been in the queue the longest.
+• Display Pending Events: Show all the events currently waiting to be processed.
+• Cancel an Event: An event can be canceled if it has not been processed.
+
+INPUT 
+
+from collections import deque
+
+class EventProcessor:
+    def __init__(self):
+        self.event_queue = deque()
+
+    def add_event(self, event):
+        self.event_queue.append(event)
+        print(f" Event added: {event}")
+
+    def process_next_event(self):
+        if not self.event_queue:
+            print(" No events to process.")
+            return
+        event = self.event_queue.popleft()
+        print(f"Processed event: {event}")
+
+    def display_pending_events(self):
+        if not self.event_queue:
+            print(" No pending events.")
+        else:
+            print(" Pending Events:")
+            for idx, event in enumerate(self.event_queue, 1):
+                print(f"{idx}. {event}")
+
+    def cancel_event(self, event_to_cancel):
+        if event_to_cancel not in self.event_queue:
+            print(f" Event '{event_to_cancel}' not found or already processed.")
+            return
+        temp_queue = deque()
+        canceled = False
+        while self.event_queue:
+            event = self.event_queue.popleft()
+            if event == event_to_cancel and not canceled:
+                print(f"Canceled event: {event}")
+                canceled = True
+            else:
+                temp_queue.append(event)
+        self.event_queue = temp_queue
+
+ep = EventProcessor()
+ep.add_event("User Login")
+ep.add_event("File Upload")
+ep.add_event("Data Backup")
+print("\n--- Initial Queue ---")
+ep.display_pending_events()
+print("\n--- Canceling Event ---")
+ep.cancel_event("File Upload")
+ep.display_pending_events()
+print("\n--- Processing Next Event ---")
+ep.process_next_event()
+ep.display_pending_events()
+
+
+OUTPUT
+
+ Event added: User Login
+ Event added: File Upload
+ Event added: Data Backup
+
+--- Initial Queue ---
+ Pending Events:
+1. User Login
+2. File Upload
+3. Data Backup
+
+--- Canceling Event ---
+Canceled event: File Upload
+ Pending Events:
+1. User Login
+2. Data Backup
+
+--- Processing Next Event ---
+Processed event: User Login
+ Pending Events:
+1. Data Backup

@@ -1,0 +1,65 @@
+Implementing a real-time undo/redo system for a text editing application using a Stack data
+structure. The system should support the following operations:
+• Make a Change: A new change to the document is made.
+• Undo Action: Revert the most recent change and store it for potential redo.
+• Redo Action: Reapply the most recently undone action.
+• Display Document State: Show the current state of the document after undoing or
+redoing an action
+
+
+INPUT
+
+class TextEditor:
+    def __init__(self):
+        self.undo_stack = []
+        self.redo_stack = []
+        self.current_state = ""
+
+    def make_change(self, new_text):
+        self.undo_stack.append(self.current_state)
+        self.current_state = new_text
+        self.redo_stack.clear()
+        print("Change made.")
+
+    def undo_action(self):
+        if not self.undo_stack:
+            print("Nothing to undo.")
+            return
+        self.redo_stack.append(self.current_state)
+        self.current_state = self.undo_stack.pop()
+        print("Undo performed.")
+
+    def redo_action(self):
+        if not self.redo_stack:
+            print("Nothing to redo.")
+            return
+        self.undo_stack.append(self.current_state)
+        self.current_state = self.redo_stack.pop()
+        print("Redo performed.")
+
+    def display_document_state(self):
+        print(f" Current Document State:\n{self.current_state}")
+
+editor = TextEditor()
+editor.make_change("Hello")
+editor.make_change("Hello, World!")
+editor.display_document_state()
+editor.undo_action()
+editor.display_document_state()
+editor.redo_action()
+editor.display_document_state()
+
+
+OUTPUT
+
+Change made.
+Change made.
+ Current Document State:
+Hello, World!
+Undo performed.
+ Current Document State:
+Hello
+Redo performed.
+ Current Document State:
+Hello, World!
+

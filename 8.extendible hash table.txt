@@ -1,0 +1,97 @@
+Implement a hash table with extendible hashing. The hash table should dynamically expand
+when the number of keys in a bucket exceeds a certain threshold.
+Perform the following operations:
+• Insert(key): Insert key-value pairs into the hash table
+• Search(key): Search for the value associated with a given key
+• Delete(key): Delete a key-value pair from the hash table
+
+INPUT
+
+
+class Bucket:
+    def __init__(self, depth, size_limit):
+        self.local_depth = depth
+        self.size_limit = size_limit
+        self.items = {}
+
+    def is_full(self):
+        return len(self.items) >= self.size_limit
+
+    def insert(self, key, value):
+        self.items[key] = value
+
+    def delete(self, key):
+        if key in self.items:
+            del self.items[key]
+
+    def search(self, key):
+        return self.items.get(key, None)
+
+
+class ExtendibleHashTable:
+    def __init__(self, bucket_size=2):
+        self.global_depth = 1
+        self.bucket_size = bucket_size
+        self.directory = [Bucket(depth=1, size_limit=bucket_size) for _ in range(2)]
+
+    def _hash(self, key):
+        return hash(key) & ((1 << self.global_depth) - 1)
+
+    def insert(self, key, value):
+        index = self._hash(key)
+        bucket = self.directory[index]
+        if not bucket.is_full():
+            bucket.insert(key, value)
+        else:
+            if bucket.local_depth == self.global_depth:
+                self._double_directory()
+            self._split_bucket(index)
+            self.insert(key, value)
+
+    def _double_directory(self):
+        self.global_depth += 1
+        new_directory = []
+        for bucket in self.directory:
+            new_directory.append(bucket)
+            new_directory.append(bucket)
+        self.directory = new_directory
+
+    def _split_bucket(self, index):
+        old_bucket = self.directory[index]
+        new_depth = old_bucket.local_depth + 1
+        old_bucket.local_depth = new_depth
+        new_bucket = Bucket(depth=new_depth, size_limit=self.bucket_size)
+        keys_to_redistribute = list(old_bucket.items.items())
+        old_bucket.items.clear()
+        for key, value in keys_to_redistribute:
+            if (hash(key) >> (new_depth - 1)) & 1:
+                new_bucket.insert(key, value)
+            else:
+                old_bucket.insert(key, value)
+        for i in range(len(self.directory)):
+            if self.directory[i] == old_bucket:
+                if (i >> (new_depth - 1)) & 1:
+                    self.directory[i] = new_bucket
+
+    def search(self, key):
+        index = self._hash(key)
+        return self.directory[index].search(key)
+
+    def delete(self, key):
+        index = self._hash(key)
+        self.directory[index].delete(key)
+
+
+ht = ExtendibleHashTable(bucket_size=2)
+ht.insert("apple", 1)
+ht.insert("banana", 2)
+ht.insert("cherry", 3)
+ht.insert("date", 4)
+print(ht.search("banana"))
+ht.delete("banana")
+print(ht.search("banana"))
+
+OUTPUT
+
+2
+None

@@ -1,0 +1,147 @@
+INPUT
+
+
+class Node:
+    def __init__(self, city, population):
+        self.city = city
+        self.population = population
+        self.left = None
+        self.right = None
+
+def insert(root, city, population):
+    if root is None:
+        return Node(city, population)
+    if city < root.city:
+        root.left = insert(root.left, city, population)
+    elif city > root.city:
+        root.right = insert(root.right, city, population)
+    else:
+        print("City already exists.")
+    return root
+
+def find_min(root):
+    while root.left:
+        root = root.left
+    return root
+
+def delete(root, city):
+    if root is None:
+        return None
+    if city < root.city:
+        root.left = delete(root.left, city)
+    elif city > root.city:
+        root.right = delete(root.right, city)
+    else:
+        if root.left is None:
+            return root.right
+        elif root.right is None:
+            return root.left
+        temp = find_min(root.right)
+        root.city = temp.city
+        root.population = temp.population
+        root.right = delete(root.right, temp.city)
+    return root
+
+def update_population(root, city, new_population):
+    current = root
+    while current:
+        if city == current.city:
+            current.population = new_population
+            print("Population updated.")
+            return
+        elif city < current.city:
+            current = current.left
+        else:
+            current = current.right
+    print("City not found.")
+
+def display_asc(root):
+    if root:
+        display_asc(root.left)
+        print(f"{root.city} - Population: {root.population}")
+        display_asc(root.right)
+
+def display_desc(root):
+    if root:
+        display_desc(root.right)
+        print(f"{root.city} - Population: {root.population}")
+        display_desc(root.left)
+
+def search_comparisons(root, city):
+    comparisons = 0
+    current = root
+    while current:
+        comparisons += 1
+        if city == current.city:
+            return comparisons
+        elif city < current.city:
+            current = current.left
+        else:
+            current = current.right
+    return comparisons
+
+# Main program
+def main():
+    root = None
+    while True:
+        print("\n--- City Population Manager ---")
+        print("1. Add City\n2. Delete City\n3. Update Population\n4. Display Ascending")
+        print("5. Display Descending\n6. Search Comparisons\n7. Exit")
+        choice = int(input("Enter choice: "))
+
+        if choice == 1:
+            city = input("Enter city name: ").strip()
+            population = int(input("Enter population: "))
+            root = insert(root, city, population)
+        elif choice == 2:
+            city = input("Enter city name to delete: ").strip()
+            root = delete(root, city)
+        elif choice == 3:
+            city = input("Enter city name to update: ").strip()
+            population = int(input("Enter new population: "))
+            update_population(root, city, population)
+        elif choice == 4:
+            print("\nCities in Ascending Order:")
+            display_asc(root)
+        elif choice == 5:
+            print("\nCities in Descending Order:")
+            display_desc(root)
+        elif choice == 6:
+            city = input("Enter city name to search: ").strip()
+            comps = search_comparisons(root, city)
+            print(f"Maximum comparisons made: {comps}")
+        elif choice == 7:
+            break
+        else:
+            print("Invalid choice.")
+
+if __name__ == "__main__":
+    main()
+
+
+OUTPUT
+
+--- City Population Manager ---
+1. Add City
+2. Delete City
+3. Update Population
+4. Display Ascending
+5. Display Descending
+6. Search Comparisons
+7. Exit
+Enter choice: 1
+Enter city name: Pune
+Enter population: 7000000
+
+--- City Population Manager ---
+1. Add City
+2. Delete City
+3. Update Population
+4. Display Ascending
+5. Display Descending
+6. Search Comparisons
+7. Exit
+Enter choice: 
+
+
+

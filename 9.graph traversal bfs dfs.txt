@@ -1,0 +1,70 @@
+Consider a particular area in your city. Note the popular locations A, B, C . . . in that area.
+Assume these locations represent nodes of a graph. If there is a route between two locations,
+it is represented as connections between nodes. Find out the sequence in which you will
+visit these locations, starting from (say A) using (i) BFS and (ii) DFS. Represent a given
+graph using an adjacency matrix to perform DFS and an adjacency list to perform BFS.
+
+
+INPUT
+
+
+MAX = 5
+locations = ['A', 'B', 'C', 'D', 'E']
+
+adjMatrix = [
+    [0, 1, 1, 0, 0],
+    [1, 0, 0, 1, 0],
+    [1, 0, 0, 0, 1],
+    [0, 1, 0, 0, 0],
+    [0, 0, 1, 0, 0]
+]
+
+visitedDFS = [0] * MAX
+
+def DFS(node):
+    visitedDFS[node] = 1
+    print(locations[node], end=" ")
+    for i in range(MAX):
+        if adjMatrix[node][i] == 1 and not visitedDFS[i]:
+            DFS(i)
+
+adjList = [[] for _ in range(MAX)]
+visitedBFS = [0] * MAX
+
+def addEdge(src, dest):
+    adjList[src].append(dest)
+
+def buildAdjList():
+    addEdge(0, 1); addEdge(0, 2)
+    addEdge(1, 0); addEdge(1, 3)
+    addEdge(2, 0); addEdge(2, 4)
+    addEdge(3, 1)
+    addEdge(4, 2)
+
+def BFS(start):
+    queue = []
+    visitedBFS[start] = 1
+    queue.append(start)
+    while queue:
+        current = queue.pop(0)
+        print(locations[current], end=" ")
+        for v in adjList[current]:
+            if not visitedBFS[v]:
+                visitedBFS[v] = 1
+                queue.append(v)
+
+print("DFS Traversal (Adjacency Matrix) starting from A:")
+DFS(0)
+print("\n")
+print("BFS Traversal (Adjacency List) starting from A:")
+buildAdjList()
+BFS(0)
+
+
+OUTPUT
+
+DFS Traversal (Adjacency Matrix) starting from A:
+A B D C E 
+
+BFS Traversal (Adjacency List) starting from A:
+A B C D E

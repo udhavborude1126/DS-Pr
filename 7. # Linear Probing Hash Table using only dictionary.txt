@@ -1,0 +1,83 @@
+Design and implement a hash table of fixed size. Use the division method for the hash
+function and resolve collisions using linear probing. Allow the user to perform the following
+operations:
+• Insert a key
+• Search for a key
+• Delete a key
+• Display the table
+
+INPUT
+
+
+class LinearProbingHashTable:
+    def __init__(self, size=10):
+        self.size = size
+        self.table = [None] * size
+
+    def _hash(self, key):
+        return key % self.size
+
+    def insert(self, key):
+        index = self._hash(key)
+        for i in range(self.size):
+            probe_index = (index + i) % self.size
+            if self.table[probe_index] is None or self.table[probe_index] == "DELETED":
+                self.table[probe_index] = key
+                return True
+        print("Hash Table is full. Cannot insert.")
+        return False
+
+    def search(self, key):
+        index = self._hash(key)
+        for i in range(self.size):
+            probe_index = (index + i) % self.size
+            if self.table[probe_index] is None:
+                return False
+            if self.table[probe_index] == key:
+                return True
+        return False
+
+    def delete(self, key):
+        index = self._hash(key)
+        for i in range(self.size):
+            probe_index = (index + i) % self.size
+            if self.table[probe_index] is None:
+                return False
+            if self.table[probe_index] == key:
+                self.table[probe_index] = "DELETED"
+                return True
+        return False
+
+    def display(self):
+        print("Hash Table Contents:")
+        for i, val in enumerate(self.table):
+            print(f"Index {i}: {val}")
+
+ht = LinearProbingHashTable()
+ht.insert(10)
+ht.insert(20)
+ht.insert(30)
+ht.insert(25)
+print("Search 20:", ht.search(20))
+print("Search 99:", ht.search(99))
+ht.delete(20)
+print("Search 20 after deletion:", ht.search(20))
+ht.display()
+
+
+OUTPUT
+
+Search 20: True
+Search 99: False
+Search 20 after deletion: False
+Hash Table Contents:
+Index 0: 10
+Index 1: DELETED
+Index 2: 30
+Index 3: None
+Index 4: None
+Index 5: 25
+Index 6: None
+Index 7: None
+Index 8: None
+Index 9: None

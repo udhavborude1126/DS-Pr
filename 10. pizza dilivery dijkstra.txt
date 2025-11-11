@@ -1,0 +1,61 @@
+A pizza shop receives multiple orders from several locations. Assume that one pizza boy is
+tasked with delivering pizzas in nearby locations, which is represented using a graph. The
+time required to reach from one location to another represents node connections. Solve the
+problem of delivering a pizza to all customers in the minimum time. Use appropriate data
+structures
+
+INPUT
+
+INF = float('inf')
+
+def min_distance(dist, visited, n):
+    min_val = INF
+    min_index = -1
+    for v in range(n):
+        if not visited[v] and dist[v] <= min_val:
+            min_val = dist[v]
+            min_index = v
+    return min_index
+
+def dijkstra(graph, src, n):
+    dist = [INF] * n
+    visited = [False] * n
+    dist[src] = 0
+    for _ in range(n - 1):
+        u = min_distance(dist, visited, n)
+        visited[u] = True
+        for v in range(n):
+            if not visited[v] and graph[u][v] and dist[u] + graph[u][v] < dist[v]:
+                dist[v] = dist[u] + graph[u][v]
+    print(f"\nMinimum delivery time from location {src}:")
+    for i in range(n):
+        print(f"To location {i}: {dist[i]} minutes")
+
+n = int(input("Enter number of locations: "))
+graph = []
+print("Enter time matrix (enter 0 if no direct route):")
+for _ in range(n):
+    graph.append(list(map(int, input().split())))
+src = int(input(f"Enter pizza shop location (0 to {n - 1}): "))
+dijkstra(graph, src, n)
+
+
+OUTPUT
+
+Enter number of locations: 5
+Enter time matrix (enter 0 if no direct route):
+0 10 0 30 100 
+10 0 50 0 0 
+0 50 0 20 10 
+30 0 20 0 60 
+100 0 10 60 0 
+Enter pizza shop location (0 to 4): 0
+
+Minimum delivery time from location 0:
+To location 0: 0 minutes
+To location 1: 10 minutes
+To location 2: 50 minutes
+To location 3: 30 minutes
+To location 4: 60 minutes
+
+=== Code Execution Successful ===

@@ -1,0 +1,51 @@
+2 In an e-commerce system, customer account IDs are stored in a list, and you are tasked with
+writing a program that implements the following:
+• Linear Search: Check if a particular customer account ID exists in the list.
+• Binary Search: Implement Binary search to find if a customer account ID exists,
+improving the search efficiency over the basic linear
+
+INPUT
+
+def linear_search(account_list, target_id):
+    for account_id in account_list:
+        if account_id == target_id:
+            return True
+    return False
+
+def binary_search(account_list, target_id):
+    low = 0
+    high = len(account_list) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        mid_id = account_list[mid]
+        if mid_id == target_id:
+            return True
+        elif mid_id < target_id:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return False
+
+customer_account_ids = ['C101', 'C102', 'C103', 'C104', 'C105']
+
+target_linear = 'C103'
+print("--- Linear Search ---")
+if linear_search(customer_account_ids, target_linear):
+    print(f"Customer account ID {target_linear} exists in the list.")
+else:
+    print(f"Customer account ID {target_linear} does NOT exist in the list.")
+
+target_binary = 'C103'
+print("\n--- Binary Search ---")
+if binary_search(customer_account_ids, target_binary):
+    print(f"Customer account ID {target_binary} exists in the list.")
+else:
+    print(f"Customer account ID {target_binary} does NOT exist in the list.")
+
+OUTPUT
+
+-- Linear Search ---
+Customer account ID C103 exists in the list.
+
+--- Binary Search ---
+Customer account ID C103 exists in the list.
